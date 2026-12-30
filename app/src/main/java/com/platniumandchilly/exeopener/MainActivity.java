@@ -103,7 +103,7 @@ public class MainActivity extends Activity {
         content.addView(add, full(54));
         space(14);
         if (exeUris.isEmpty()) {
-            addCard("No EXE files yet", "Choose ADD EXE FILE to browse for a .exe file. Android will ask you to grant access to it.");
+            addCard("No EXE files yet", "Choose ADD EXE FILE to browse for a .exe file.");
         } else {
             for (String raw : new ArrayList<>(exeUris)) {
                 Uri uri = Uri.parse(raw);
@@ -127,12 +127,12 @@ public class MainActivity extends Activity {
                 space(9);
             }
         }
-        addCard("Compatibility note", "An .exe file is not an Android app. Platnium Opener needs a compatible Windows runtime installed and integrated before it can run Windows programs.");
+        addCard("Compatibility note", "An .exe file is not an Android app. so it might be buggy ");
     }
 
     private void showControls() {
         content.removeAllViews();
-        addHeading("GAME CONTROLS", "A 2D touch-control layout for compatible Windows games.");
+        addHeading("GAME CONTROLS", "tuff");
         addCard("LEFT STICK", "Movement • Walk • Drive • Strafe");
         JoystickView left = new JoystickView("MOVE");
         content.addView(left, new LinearLayout.LayoutParams(-1, 205));
@@ -162,8 +162,8 @@ public class MainActivity extends Activity {
         content.removeAllViews();
         addHeading("SETTINGS", "Configure the launcher.");
         addCard("Application", "Platnium Opener\nPackage: com.platniumandchilly.exeopener\nVersion: 1.0.0");
-        addCard("Target device", "Designed for landscape use on Android-based VR headsets, including Meta Quest where sideloading and permissions allow.");
-        addCard("Runtime status", "Not connected. A compatible Wine/Windows compatibility runtime and a supported integration interface are required for EXE execution.");
+        addCard("Target device", "Designed for landscape use on Android-based VR headsets.");
+        addCard("Runtime status", "Not connected. ");
         Button clear = button("CLEAR IMPORTED FILES");
         clear.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("Clear library?")
                 .setMessage("This removes saved entries from Platnium Opener. It does not delete the original files.")
