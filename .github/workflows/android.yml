@@ -1,0 +1,58 @@
+name: Build Platnium Opener APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: gradle assembleDebug
+
+      - name: Rename APK
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk \
+            release/Platnium-Opener.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Platnium Opener v1.0.${{ github.run_number }}
+          body: |
+            # Platnium Opener
+
+            a tuff opener
+            idk what to put here lmao
+            im probebly gonna make a youtube tutorial on this idk
+            yeah so download the apk 
+            and open it with package installer
+            just a quick note that this is for vrs
+
+            full credits goes to my brother platnium and me for building ts
+            👌
+            anyways 
+            bye bye!
+          files: release/Platnium-Opener.apk
+          generate_release_notes: true
+          make_latest: true
